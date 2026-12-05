@@ -59,14 +59,14 @@ h1, h2, h3, p, figure { margin: 0; }
   position: relative; overflow: hidden; border-bottom: 1px solid var(--line);
   background: radial-gradient(ellipse at 76% 32%, #192c2c 0%, transparent 57%), var(--bg);
 }
-.hero-inner { min-height: 414px; display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(30px, 5vw, 80px); align-items: center; padding-block: 51px 50px; }
+.hero-inner { padding-block: 51px 50px; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 8px; color: var(--accent);
   font: 600 .8rem/1.45 var(--mono); letter-spacing: .045em;
 }
 .eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .hero h1 { margin-top: 15px; font-size: clamp(3rem, 6.4vw, 5.85rem); font-weight: 730; letter-spacing: -.074em; line-height: .99; }
-.hero p { margin-top: 20px; color: var(--muted); font-size: clamp(1rem, 1.55vw, 1.13rem); line-height: 1.64; max-width: 470px; }
+.hero p { margin-top: 20px; color: var(--muted); font-size: clamp(1rem, 1.55vw, 1.13rem); line-height: 1.64; max-width: 660px; }
 .primary, .secondary {
   display: inline-flex; align-items: center; justify-content: center; gap: .55em;
   padding: 11px 16px; border-radius: 7px; font-size: .86rem; font-weight: 680;
@@ -76,17 +76,6 @@ h1, h2, h3, p, figure { margin: 0; }
 .secondary { border: 1px solid #3f5659; color: var(--ink); }
 .secondary:hover { border-color: var(--accent); color: var(--accent); }
 .hero .primary { margin-top: 26px; }
-.hero-feature {
-  display: block; background: #0c1416; border: 1px solid #3c5556; border-radius: 13px;
-  overflow: hidden; box-shadow: 0 16px 42px #050a0b6b; min-width: 0;
-}
-.hero-feature:hover { border-color: var(--accent); }
-.hero-feature .diagram-cover { min-height: clamp(150px, 16vw, 220px); padding: 18px; border-bottom: 1px solid var(--line); }
-.hero-feature .flow-node { font-size: .75rem; min-height: 54px; }
-.feature-caption {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 12px 14px; font-size: .86rem; font-weight: 650;
-}
 .catalog { padding: 37px 0 75px; }
 .catalog-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .catalog h2, .case-section h2 { font-size: clamp(1.45rem, 3vw, 2.25rem); letter-spacing: -.041em; line-height: 1.17; }
@@ -206,7 +195,6 @@ h1, h2, h3, p, figure { margin: 0; }
 
 @media (max-width: 980px) {
   .wrap { width: min(1240px, calc(100% - 52px)); }
-  .hero-inner { min-height: 360px; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 660px) {
@@ -214,7 +202,7 @@ h1, h2, h3, p, figure { margin: 0; }
   .header-inner { min-height: 58px; }
   .header-links { gap: 10px; }
   .header-links a:first-child { display: none; }
-  .hero-inner { grid-template-columns: 1fr; gap: 25px; padding-block: 30px 28px; }
+  .hero-inner { padding-block: 30px 28px; }
   .hero h1 { margin-top: 10px; font-size: clamp(2.67rem, 10.1vw, 4rem); }
   .hero p { margin-top: 13px; }
   .hero .primary { margin-top: 16px; }
@@ -1601,7 +1589,6 @@ h1, h2, h3, p, figure { margin: 0; }
   const article = document.getElementById('main-content');
   const sectionById = new Map(sections.map(section => [section.id, section]));
   const projectById = new Map(projects.map(project => [project.id, project]));
-  const featuredProject = projectById.get('visual-retrieval');
   const recsysOrder = ['cold-start', 'book-recommendation', 'avito-services', 'avito-retriever'];
   let renderedPage = '';
 
@@ -1661,14 +1648,11 @@ h1, h2, h3, p, figure { margin: 0; }
     const heading = selected === 'all' ? 'Проекты' : sectionById.get(selected).title;
     const buttons = [{ id: 'all', name: 'Все' }, ...sections].map(section => filterLink(section, selected)).join('');
     return [
-      '<section class="hero"><div class="wrap hero-inner"><div>',
-      '<div class="eyebrow">ML Engineer</div><h1>Данил Елгин</h1>',
-      '<p>Разрабатываю агентные системы и поисковые пайплайны. Работаю с эмбеддингами, сравниваю модели и измеряю качество на данных.</p>',
+      '<section class="hero"><div class="wrap hero-inner">',
+      '<div class="eyebrow">Data Scientist/ ML Engineer</div><h1>Данил Елгин</h1>',
+      '<p>Всем привет! Я Data Scientist/ML Engineer с упором на построение агентских систем и работой с моделями для обработки естественного языка. Также разбираюсь и имею множество проектов в других областях, здесь можно подробнее ознакомиться с проектами над которыми работал и чем конкретно занимался в них.</p>',
       '<a class="primary" href="#projects">Смотреть проекты <span aria-hidden="true">↓</span></a>',
-      '</div><a class="hero-feature" href="' + caseLink(featuredProject.id) + '">',
-      preview(featuredProject),
-      '<div class="feature-caption"><span>' + escapeText(featuredProject.title) + '</span><span class="arrow" aria-hidden="true">→</span></div>',
-      '</a></div></section>',
+      '</div></section>',
       '<section class="wrap catalog" id="catalog" aria-labelledby="catalog-title">',
       '<div class="catalog-heading"><h2 id="catalog-title" tabindex="-1">' + escapeText(heading) + '</h2><p class="count">' + projectCount(visible.length) + '</p></div>',
       '<nav class="filters" aria-label="Разделы проектов">' + buttons + '</nav>',
