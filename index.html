@@ -81,13 +81,8 @@ h1, h2, h3, p, figure { margin: 0; }
   overflow: hidden; box-shadow: 0 16px 42px #050a0b6b; min-width: 0;
 }
 .hero-feature:hover { border-color: var(--accent); }
-.hero-feature .window-bar {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  min-height: 40px; padding: 0 13px; background: #19262a;
-  color: var(--muted); font: .73rem var(--mono); border-bottom: 1px solid #345055;
-}
-.window-bar .channel { color: var(--accent); }
-.hero-feature img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: center 63%; }
+.hero-feature .diagram-cover { min-height: clamp(150px, 16vw, 220px); padding: 18px; border-bottom: 1px solid var(--line); }
+.hero-feature .flow-node { font-size: .75rem; min-height: 54px; }
 .feature-caption {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: 12px 14px; font-size: .86rem; font-weight: 650;
@@ -108,7 +103,6 @@ h1, h2, h3, p, figure { margin: 0; }
 }
 .card:hover { border-color: #629a8e; transform: translateY(-2px); }
 .card .cover { height: 150px; min-height: 150px; border-bottom: 1px solid var(--line); }
-.card .image-cover img { height: 100%; aspect-ratio: auto; }
 .card-body { display: flex; flex: 1; flex-direction: column; padding: 15px 16px 16px; min-height: 153px; }
 .category { color: var(--accent); font: 680 .72rem/1.25 var(--mono); }
 .card h3 { margin-top: 7px; font-size: 1.18rem; font-weight: 690; letter-spacing: -.025em; line-height: 1.22; overflow-wrap: anywhere; }
@@ -127,21 +121,20 @@ h1, h2, h3, p, figure { margin: 0; }
 .palette-rl { --viz: #ffc587; }
 .palette-recsys { --viz: #98e3e3; }
 .palette-no-ml { --viz: #f0bfcc; }
-.cover.image-cover { background: #111a1e; min-height: auto; }
-.image-cover img { width: 100%; aspect-ratio: 2.47 / 1; height: auto; object-fit: cover; object-position: 50% 62%; }
-.image-cover.mlflow img { object-position: 50% 36%; }
-.image-cover.qmix-still img { object-position: 50% 52%; }
 .diagram-cover {
-  padding: 13px 15px 15px; align-content: space-between; gap: 13px;
+  padding: 13px 15px 15px; grid-template-rows: auto 1fr; gap: 6px;
   background-image: radial-gradient(circle, #4f76704d 1px, transparent 1px), radial-gradient(ellipse at 70% 0%, #233d40, #142326 70%);
   background-size: 17px 17px, 100% 100%;
 }
 .cover-label { color: #c6dfda; font: .7rem/1.35 var(--mono); }
-.flow { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: stretch; gap: 8px; }
+.flow {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+  align-items: stretch; align-self: center; gap: 8px; margin: 0; padding: 0; list-style: none;
+}
 .flow-node {
   position: relative; display: flex; align-items: center; justify-content: center;
   min-height: 45px; padding: 4px; background: #17292c; border: 1px solid #416160;
-  border-radius: 5px; font-size: .65rem; line-height: 1.2; text-align: center; overflow-wrap: anywhere;
+  border-radius: 5px; font-size: .70rem; line-height: 1.22; text-align: center; overflow-wrap: anywhere;
 }
 .flow-node:first-child, .flow-node:last-child { color: var(--viz); border-color: #527670; }
 .flow-node + .flow-node::before {
@@ -161,17 +154,19 @@ h1, h2, h3, p, figure { margin: 0; }
 .case-header { display: grid; gap: 10px; }
 .case-header h1 { font-size: clamp(2.15rem, 6vw, 4.65rem); line-height: 1.01; letter-spacing: -.065em; overflow-wrap: anywhere; }
 .case-header .summary { font-size: clamp(1rem, 2vw, 1.2rem); color: var(--muted); line-height: 1.5; max-width: 780px; }
-.case-hero { margin-top: 22px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #121c20; }
-.case-hero .cover { min-height: 212px; }
-.case-hero .diagram-cover { padding: clamp(18px, 4vw, 38px); gap: 28px; }
+.case-hero, .case-media { margin-top: 22px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #121c20; }
+.case-hero .cover { min-height: 172px; }
+.case-hero .diagram-cover { padding: clamp(16px, 3vw, 27px); gap: 10px; }
 .case-hero .cover-label { font-size: .86rem; }
 .case-hero .flow { gap: 18px; }
 .case-hero .flow-node { font-size: clamp(.72rem, 1.35vw, .98rem); min-height: 61px; }
 .case-hero .flow-node + .flow-node::before { width: 18px; }
-.case-hero .image-cover img { aspect-ratio: auto; height: min(52vw, 460px); object-fit: contain; }
-.case-hero .bars { gap: 12px; max-width: 770px; }
-.case-hero .bar-row { font-size: .81rem; grid-template-columns: minmax(80px, .7fr) minmax(65px, 2fr) minmax(49px, auto); }
-.case-hero .bar-track { height: 10px; }
+.case-media figcaption { padding: 12px 14px; color: var(--muted); font-size: .84rem; }
+.case-media .image-cover { background: #111a1e; }
+.case-media .image-cover img { width: 100%; max-height: 460px; object-fit: contain; }
+.case-media .bars { gap: 12px; padding: 0 14px 14px; max-width: 770px; }
+.case-media .bar-row { font-size: .81rem; grid-template-columns: minmax(80px, .7fr) minmax(65px, 2fr) minmax(49px, auto); }
+.case-media .bar-track { height: 10px; }
 .media-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 10px 14px; font-size: .81rem; border-top: 1px solid var(--line); color: var(--muted); }
 .media-actions a:hover { color: var(--accent); }
 .media-actions button { background: none; color: var(--accent); border: 1px solid #49665c; border-radius: 6px; cursor: pointer; padding: 6px 10px; }
@@ -223,7 +218,6 @@ h1, h2, h3, p, figure { margin: 0; }
   .hero h1 { margin-top: 10px; font-size: clamp(2.67rem, 10.1vw, 4rem); }
   .hero p { margin-top: 13px; }
   .hero .primary { margin-top: 16px; }
-  .hero-feature img { aspect-ratio: 2.35 / 1; }
   .catalog { padding-block: 24px 44px; }
   .filters { margin-block: 13px 17px; }
   .filter { padding: 7px 9px; min-height: 33px; font-size: .75rem; }
@@ -236,8 +230,6 @@ h1, h2, h3, p, figure { margin: 0; }
   .case-hero { margin-top: 16px; }
   .case-hero .flow { gap: 7px; }
   .case-hero .flow-node + .flow-node::before { width: 7px; }
-  .case-hero .image-cover { min-height: auto; }
-  .case-hero .image-cover img { height: min(82vw, 420px); }
   .architecture li { grid-template-columns: 1fr; gap: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -263,8 +255,8 @@ h1, h2, h3, p, figure { margin: 0; }
   "sections": [
     {
       "id": "ml",
-      "name": "ML",
-      "title": "Машинное обучение и MLOps"
+      "name": "Classic ML",
+      "title": "Классическое машинное обучение и MLOps"
     },
     {
       "id": "nlp",
@@ -293,7 +285,7 @@ h1, h2, h3, p, figure { margin: 0; }
     },
     {
       "id": "no-ml",
-      "name": "No_ML",
+      "name": "No ML",
       "title": "Проекты без машинного обучения"
     }
   ],
@@ -301,25 +293,21 @@ h1, h2, h3, p, figure { margin: 0; }
     {
       "id": "gitflame-codepilot",
       "section": "agents",
-      "title": "GitFlame CodePilot",
+      "title": "Планирование изменений в коде",
       "type": "Командный capstone",
       "summary": "ИИ-сервис, который превращает issue в план изменений и помогает анализировать кодовую базу.",
       "repo": "https://github.com/GitFlameAI/Capstone-Project-GitFlame-CodePilot",
-      "cover": {
-        "kind": "flow",
-        "label": "Как issue превращается в план",
-        "nodes": [
-          "Issue + настройки",
-          "CodeRAG",
-          "Agent Engine",
-          "План и review"
-        ]
-      },
-      "overview": "Разработчик задаёт issue и подключает репозиторий. Сервис подбирает контекст, составляет план и поддерживает сценарий от его согласования до подготовки изменений. Отдельный поток анализирует репозиторий и формирует рекомендации по коду.",
+      "preview": [
+        "Issue + репозиторий",
+        "CodeRAG",
+        "Agent Engine",
+        "План и изменения"
+      ],
+      "overview": "GitFlame CodePilot принимает issue и доступ к репозиторию, подбирает контекст и составляет план изменений. После согласования плана сервис готовит изменения. Отдельный поток анализирует код и формирует рекомендации.",
       "result": "В репозитории есть Vue-интерфейс, Go API и воркер, Python Agent Engine и сервис рекомендаций. Систему можно поднять через Docker Compose, запросы прослеживаются между сервисами.",
       "contribution": [
-        "Дорабатывал контракт промпта рекомендаций и правила использования фрагментов кода из RAG.",
-        "Добавил дедупликацию рекомендаций, проверки целостности и регрессионные тесты. Участвовал в доработке структурированных логов."
+        "Доработал промпт и формат ответа сервиса рекомендаций. Уточнил правила, по которым модель опирается на фрагменты кода из RAG.",
+        "Связал рекомендации с результатами статического анализа, добавил защиту от дубликатов на уровне БД и отключил вызов LLM при пустом списке замечаний. Покрыл эти сценарии регрессионными тестами."
       ],
       "stack": [
         "Go",
@@ -369,10 +357,6 @@ h1, h2, h3, p, figure { margin: 0; }
         [
           "Архитектура и эксплуатация",
           "https://github.com/GitFlameAI/Capstone-Project-GitFlame-CodePilot/blob/main/docs/OPERATIONS.md"
-        ],
-        [
-          "Мои pull requests",
-          "https://github.com/GitFlameAI/Capstone-Project-GitFlame-CodePilot/pulls?q=is%3Apr+author%3Akite121"
         ]
       ],
       "related": [
@@ -382,25 +366,21 @@ h1, h2, h3, p, figure { margin: 0; }
     {
       "id": "gitflame-coderag",
       "section": "nlp",
-      "title": "GitFlame CodeRAG",
+      "title": "Поиск контекста в кодовой базе",
       "type": "Командный проект",
       "summary": "Гибридный поиск по кодовой базе, который возвращает LLM релевантные файлы и фрагменты.",
       "repo": "https://github.com/GitFlameAI/GitFlame-CodeRAG",
-      "cover": {
-        "kind": "flow",
-        "label": "Поиск контекста по issue",
-        "nodes": [
-          "Issue",
-          "BM25 · Jina · AST",
-          "RRF",
-          "Файлы и фрагменты"
-        ]
-      },
-      "overview": "По тексту issue система находит код, необходимый для плана или изменений. В экспериментах сравнивались лексический, семантический и структурный поиск, варианты их объединения и переранжирование.",
+      "preview": [
+        "Запрос по issue",
+        "BM25 · Jina · AST",
+        "RRF",
+        "Файлы и фрагменты"
+      ],
+      "overview": "GitFlame CodeRAG находит по тексту issue файлы и фрагменты, которые нужны LLM для подготовки плана изменений. В экспериментах сравнивали лексический, семантический и структурный поиск, объединение выдачи и переранжирование.",
       "result": "На тесте Elasticsearch вариант BM25 + dense с ограничением пула кандидатов показал лучшие MAP@10 и Recall@10 в финальном сравнении. Эффект по MAP@10 относительно BM25 проверен после поправки Бонферрони.",
       "contribution": [
-        "Реализовал AST-разбиение кода и извлечение структурных признаков для поиска.",
-        "Написал скрипт для сравнения конфигураций retrieval и доработал пайплайн поиска с хранением данных в PostgreSQL."
+        "Реализовал чанкинг через AST-Grep для восьми языков, резервное разбиение и поиск по структурным метаданным.",
+        "Добавил запуск экспериментов по сравнению поисковых конфигураций. Доработал пайплайн индексирования и поиска с PostgreSQL и участвовал в оформлении retrieval как HTTP-сервиса."
       ],
       "stack": [
         "BM25",
@@ -450,10 +430,6 @@ h1, h2, h3, p, figure { margin: 0; }
         [
           "Результаты экспериментов",
           "https://github.com/GitFlameAI/GitFlame-CodeRAG/blob/main/experiments/README.md"
-        ],
-        [
-          "Мои pull requests",
-          "https://github.com/GitFlameAI/GitFlame-CodeRAG/pulls?q=is%3Apr+author%3Akite121"
         ]
       ],
       "related": [
@@ -463,11 +439,17 @@ h1, h2, h3, p, figure { margin: 0; }
     {
       "id": "fraud-mlops",
       "section": "ml",
-      "title": "Fraud Detection MLOps",
+      "title": "Выявление мошеннических транзакций",
       "type": "Инженерный проект",
       "summary": "Полный цикл ML для антифрода, от загрузки транзакций до мониторинга и переобучения.",
       "repo": "https://github.com/kite121/fraud-detection-mlops-platform",
-      "cover": {
+      "preview": [
+        "Транзакции",
+        "Очередь + CatBoost",
+        "MLflow + API",
+        "Контроль дрейфа"
+      ],
+      "media": {
         "kind": "image",
         "label": "MLflow · отчёт об обучении",
         "asset": "mlflow",
@@ -477,12 +459,13 @@ h1, h2, h3, p, figure { margin: 0; }
       "overview": "Распределённая платформа принимает пакет транзакционных данных, обучает модель для оценки риска и обслуживает предсказания. Важная часть проекта — воспроизводимость и контроль модели после выпуска.",
       "result": "В Docker Compose доступны загрузка датасета, асинхронное обучение, реестр моделей, inference API, мониторинг качества и запуск переобучения при дрейфе.",
       "contribution": [
-        "Реализовал загрузку и валидацию данных, подготовку обучающего датасета, обучение и оценку CatBoost.",
-        "Дорабатывал асинхронный запуск обучения и добавил endpoint для прогнозирования."
+        "Реализовал этапы валидации транзакций, формирования датасета, обучения и оценки CatBoost.",
+        "Добавил асинхронный запуск обучения через Celery и API прогнозирования. Внёс изменения в мониторинг дрейфа и автоматическое переобучение."
       ],
       "stack": [
         "CatBoost",
         "MLflow",
+        "Celery",
         "RabbitMQ",
         "PostgreSQL",
         "MinIO",
@@ -508,51 +491,41 @@ h1, h2, h3, p, figure { margin: 0; }
       ],
       "files": [
         [
-          "app/",
-          "API и прикладные сервисы"
+          "app/api/",
+          "API платформы и прогнозирование"
         ],
         [
-          "workers/",
+          "app/workers/",
           "Обработка задач обучения"
         ],
         [
-          "monitoring/",
-          "Конфигурация мониторинга"
+          "app/services/",
+          "Подготовка данных, мониторинг и переобучение"
         ],
         [
           "tests/",
           "Проверки и скриншоты работы"
-        ]
-      ],
-      "sources": [
-        [
-          "Мои pull requests",
-          "https://github.com/kite121/fraud-detection-mlops-platform/pulls?q=is%3Apr+author%3Akite121"
         ]
       ]
     },
     {
       "id": "cold-start",
       "section": "recsys",
-      "title": "RecSys Cold Start",
+      "title": "Рекомендации при холодном старте",
       "type": "Инженерный проект",
       "summary": "Гибридные рекомендации для пользователей и товаров с ограниченной историей.",
       "repo": "https://github.com/kite121/RecSys_cold_start",
-      "cover": {
-        "kind": "flow",
-        "label": "Рекомендации при неполной истории",
-        "nodes": [
-          "История и признаки",
-          "ALS / Popular",
-          "MaxVol / CatBoost",
-          "Top‑k"
-        ]
-      },
+      "preview": [
+        "История и признаки",
+        "ALS / MaxVol",
+        "CatBoost Ranker",
+        "Top‑k"
+      ],
       "overview": "Пайплайн выдаёт рекомендации при разной полноте истории. Сценарии включают знакомого пользователя, нового пользователя, новый товар и глобальный cold start.",
       "result": "Есть baseline для cold-item, эксперимент с отдельным ранжированием и единая реализация с обучением и API. Тесты сопоставляют гибрид с ALS на пяти наборах данных.",
       "contribution": [
-        "Разработал гибридный подход с ALS и CatBoost для пар пользователь — товар.",
-        "Сравнивал варианты генерации и ранжирования кандидатов, документировал разные сценарии cold start."
+        "Собрал пайплайн для четырёх сценариев: с историей, с новым пользователем, с новым товаром и без истории с обеих сторон.",
+        "Сравнил базовый ALS с гибридной схемой. Для кандидатов опробовал популярность и MaxVol, для ранжирования — CatBoostRanker."
       ],
       "stack": [
         "ALS",
@@ -612,11 +585,17 @@ h1, h2, h3, p, figure { margin: 0; }
     {
       "id": "countdown-gemma",
       "section": "nlp",
-      "title": "Countdown Distillation Gemma",
+      "title": "Генерация арифметических выражений",
       "type": "ML-исследование",
       "summary": "Дистилляция модели Gemma 3 1B для генерации проверяемых арифметических выражений.",
       "repo": "https://github.com/kite121/countdown-distillation-gemma",
-      "cover": {
+      "preview": [
+        "Модель-учитель",
+        "Валидатор",
+        "Gemma · SFT / GOLD",
+        "Проверка ответа"
+      ],
+      "media": {
         "kind": "chart",
         "label": "Точное попадание на локальной проверке",
         "unit": "%",
@@ -638,8 +617,8 @@ h1, h2, h3, p, figure { margin: 0; }
       "overview": "Малая языковая модель получает набор чисел и целевое значение. Она должна сгенерировать выражение, которое достигает цели и соблюдает ограничения задачи.",
       "result": "Локальный exact hit rate после SFT составил 50%. Лучший из указанных раундов GOLD достиг 58%, последующий раунд показал 55%. Финальный инференс генерирует несколько кандидатов и проверяет каждый.",
       "contribution": [
-        "Собрал этап подготовки ответов модели-учителя с rejection sampling и строгой проверкой выражений.",
-        "Проводил эксперименты с SFT и GOLD и подготовил инференс с валидацией кандидатов."
+        "Собрал датасет для дистилляции из ответов модели-учителя. Фильтровал выражения по синтаксису, использованию исходных чисел и точному попаданию в цель.",
+        "Дообучал Gemma 3 1B на проверенных ответах, сравнил раунды GOLD и подготовил инференс с генерацией и проверкой нескольких кандидатов."
       ],
       "stack": [
         "Gemma 3 1B",
@@ -694,25 +673,21 @@ h1, h2, h3, p, figure { margin: 0; }
     {
       "id": "avito-retriever",
       "section": "recsys",
-      "title": "Avito Retriever",
+      "title": "Поиск статей в справке Авито",
       "type": "Поисковый кейс",
       "summary": "Поиск статей справочного центра с лексическим и семантическим retrieval.",
       "repo": "https://github.com/kite121/avito-retriever",
-      "cover": {
-        "kind": "flow",
-        "label": "Ранжирование статей · MAP@10 0.2797",
-        "nodes": [
-          "HTML статей",
-          "BM25F · E5 · kNN",
-          "RRF",
-          "Cross-encoder"
-        ]
-      },
+      "preview": [
+        "Запрос + статьи",
+        "BM25F · E5 · kNN",
+        "RRF",
+        "Cross-encoder"
+      ],
       "overview": "Система принимает поисковый запрос и возвращает до десяти релевантных статей справочного центра. Корпус состоит из HTML-документов с разными структурными полями.",
       "result": "Репозиторий воспроизводит итоговый answer.csv через фиксированную конфигурацию и валидатор выдачи. MAP@10 — 0.2797 на отложенной части калибровочных данных.",
       "contribution": [
-        "Собрал гибридный поиск по текстовым полям, эмбеддингам E5 и размеченным запросам.",
-        "Сравнивал переранжировщики, анализировал ошибки и зафиксировал конфигурацию итогового запуска."
+        "Собрал три источника кандидатов: BM25F по полям статей, поиск по эмбеддингам multilingual-E5 и kNN по калибровочным запросам.",
+        "Подбирал глубину выдачи и веса RRF, сравнивал переранжировщики по MAP@10 и зафиксировал конфигурацию для воспроизводимого сабмита."
       ],
       "stack": [
         "BM25F",
@@ -770,11 +745,17 @@ h1, h2, h3, p, figure { margin: 0; }
     {
       "id": "avito-services",
       "section": "recsys",
-      "title": "Avito Services Candidate Generation",
+      "title": "Поиск кандидатов среди услуг Авито",
       "type": "Конкурсный проект",
       "summary": "Отбор до 50 услуг на запрос с контролем качества по Recall@50.",
       "repo": "https://github.com/kite121/avito-services-candidate-generation",
-      "cover": {
+      "preview": [
+        "Запрос + услуги",
+        "BM25 · TF‑IDF · E5",
+        "Объединение",
+        "Top‑50"
+      ],
+      "media": {
         "kind": "chart",
         "label": "Recall@50 · фиксированная валидация",
         "unit": "",
@@ -796,8 +777,8 @@ h1, h2, h3, p, figure { margin: 0; }
       "overview": "Проект сравнивает способы генерации кандидатов для поиска услуг. Варианты включают лексический поиск, рекомендации из истории запросов и семантический поиск по эмбеддингам.",
       "result": "Гибрид достиг Recall@50 0.3485 на фиксированной валидации. Финальный сабмит собран на лексическом варианте. Результаты экспериментов с CatBoost, fine-tuning и cross-encoder остались незавершёнными.",
       "contribution": [
-        "Подготовил фиксированный протокол валидации и сравнил лексические, исторические и dense-кандидаты.",
-        "Экспериментировал с объединением источников и оформил воспроизводимый ноутбук для сабмита."
+        "Зафиксировал валидационную выборку и измерил Recall@50 для BM25, символьного TF-IDF, истории запросов и эмбеддингов E5.",
+        "Сравнил, насколько источники дополняют друг друга, проверил объединение с квотами и оформил воспроизводимый ноутбук для лексического сабмита."
       ],
       "stack": [
         "BM25",
@@ -851,11 +832,17 @@ h1, h2, h3, p, figure { margin: 0; }
     {
       "id": "visual-retrieval",
       "section": "cv",
-      "title": "Visual Retrieval System",
+      "title": "Поиск похожих изображений",
       "type": "Командный исследовательский проект",
       "summary": "Поиск похожих изображений и сравнение эмбеддингов четырёх моделей зрения.",
       "repo": "https://github.com/kite121/Visual_retrieval_system",
-      "cover": {
+      "preview": [
+        "Фото и галерея",
+        "DINO / DeiT",
+        "Поиск по векторам",
+        "Top‑5 в Streamlit"
+      ],
+      "media": {
         "kind": "image",
         "label": "Streamlit · Top‑5 по изображению",
         "asset": "visual-ui",
@@ -865,8 +852,8 @@ h1, h2, h3, p, figure { margin: 0; }
       "overview": "Система принимает фото и ищет пять наиболее похожих изображений в галерее Oxford-IIIT Pet. В интерфейсе можно загрузить своё фото или сравнить модели на готовом примере.",
       "result": "В эксперименте сравнивались четыре варианта DINO, DINOv2 и DeiT по качеству и времени. Лучший DINOv2 достиг Precision@5 0.906 на тестовой выборке.",
       "contribution": [
-        "Реализовал демо визуального поиска и подготовил воспроизводимый ноутбук сравнения четырёх моделей.",
-        "Собрал финальный анализ, таблицы качества и времени и подготовил материалы демонстрации."
+        "Собрал демонстрацию в Streamlit: загрузка фотографии, выбор энкодера и показ пяти похожих изображений.",
+        "Подготовил ноутбук для воспроизводимого сравнения четырёх вариантов DINO, DINOv2 и DeiT. Сопоставил качество выдачи и время работы моделей, собрал примеры ошибок."
       ],
       "stack": [
         "DINO",
@@ -925,20 +912,16 @@ h1, h2, h3, p, figure { margin: 0; }
     {
       "id": "ai-agent-ml",
       "section": "agents",
-      "title": "AI Agent for ML Tasks",
+      "title": "Автоматизация табличных ML-задач",
       "type": "Командный проект в разработке",
       "summary": "AutoML-baseline и агентная архитектура для автоматизации табличных ML-задач.",
       "repoNote": "Командный репозиторий закрыт.",
-      "cover": {
-        "kind": "flow",
-        "label": "От постановки ML-задачи до сабмита",
-        "nodes": [
-          "Табличные данные",
-          "AutoML",
-          "Валидация",
-          "Submission"
-        ]
-      },
+      "preview": [
+        "Задача и данные",
+        "AutoML",
+        "Валидация",
+        "Файл предсказаний"
+      ],
       "overview": "Система принимает постановку табличной ML-задачи и готовит файл с предсказаниями. Командная архитектура предусматривает генерацию гипотез, запуск экспериментов и оценку результатов.",
       "result": "Подтверждён рабочий AutoML-baseline с FLAML и AutoGluon, выбором варианта на валидации, переобучением и выгрузкой сабмита. Для агентного слоя подготовлены контракты и демо на тестовых данных.",
       "contribution": [
@@ -990,24 +973,21 @@ h1, h2, h3, p, figure { margin: 0; }
     {
       "id": "book-recommendation",
       "section": "recsys",
-      "title": "Book Recommendation",
+      "title": "Рекомендация похожих книг",
       "type": "Учебный проект по Information Retrieval",
       "summary": "Поиск похожих книг и сравнение точных и приближённых векторных индексов.",
       "repoNote": "Материалы проекта включают отчёт и реализацию индекса. Публичная ссылка на репозиторий пока отсутствует.",
-      "cover": {
-        "kind": "flow",
-        "label": "Векторный поиск · 50/50 в публичном чекере",
-        "nodes": [
-          "Эмбеддинги книг",
-          "Индекс",
-          "Исключения work_id",
-          "Top-10"
-        ]
-      },
+      "preview": [
+        "Эмбеддинги книг",
+        "Векторный индекс",
+        "Фильтр по work_id",
+        "Top‑10"
+      ],
       "overview": "Для каждой книги система находит похожие произведения по эмбеддингам. Поиск учитывает список исключений, чтобы исключать нерелевантные издания и произведения по work_id.",
       "result": "Сравнили brute force, KDTree, BallTree, Annoy и HNSW, а также представления без PCA и с PCA-16/32. Всего проверили 64 конфигурации. Результат публичного чекера — 50/50.",
       "contribution": [
-        "Реализовал методы построения индекса и поиска с исключениями, сравнивал качество выдачи, время построения и задержку поиска."
+        "Реализовал точный поиск (brute force, KDTree и BallTree) и приближённый поиск (Annoy и HNSW). Добавил исключения по work_id и сохранение индекса в архив.",
+        "Сравнил исходные эмбеддинги и варианты с PCA на 16 и 32 компоненты по Recall@10, совпадению с точным поиском, времени построения и задержке запросов."
       ],
       "stack": [
         "NumPy",
@@ -1055,25 +1035,21 @@ h1, h2, h3, p, figure { margin: 0; }
     {
       "id": "route-agent",
       "section": "agents",
-      "title": "Route-agent-PMLDL",
+      "title": "Выбор инструмента для агента",
       "type": "Учебный MLOps-проект",
       "summary": "Семантическая маршрутизация запросов к инструментам агента или решению no_tool.",
       "repo": "https://github.com/kite121/Route-agent-PMLDL",
-      "cover": {
-        "kind": "flow",
-        "label": "Маршрутизация запросов",
-        "nodes": [
-          "Amazon MASSIVE",
-          "Multilingual E5",
-          "Quality gate",
-          "FastAPI + UI"
-        ]
-      },
+      "preview": [
+        "Запрос и инструменты",
+        "Multilingual E5",
+        "Оценка сходства",
+        "Инструмент / no_tool"
+      ],
       "overview": "По запросу пользователя и перечню доступных инструментов маршрутизатор выбирает наиболее подходящий инструмент. При недостаточной уверенности используется no_tool.",
       "result": "Подготовлен воспроизводимый pipeline обучения и запуска в Docker. Порог Accuracy@1 ≥ 0.70 используется как условие допуска кандидата. Проектная документация описывает проверку работоспособности API и UI.",
       "contribution": [
-        "Подготовил семантический маршрутизатор на multilingual-E5 и пайплайн формирования обучающих пар.",
-        "Связал Airflow, ClearML, версионирование модели и демо FastAPI + Streamlit."
+        "Подготовил обучающие пары для маршрутизатора на multilingual-E5 и валидацию порога, ниже которого маршрутизатор возвращает no_tool.",
+        "Связал стадии обучения, оценки и упаковки модели через Airflow и ClearML. Подключил модель к сервису FastAPI и демо в Streamlit."
       ],
       "stack": [
         "multilingual-E5",
@@ -1122,25 +1098,21 @@ h1, h2, h3, p, figure { margin: 0; }
     {
       "id": "endoassist",
       "section": "cv",
-      "title": "EndoAssist",
+      "title": "Детекция на эндоскопическом видео",
       "type": "Командный продуктовый MVP",
-      "summary": "Настольное приложение для записи обследований, работы с видео и демонстрации детекции.",
+      "summary": "Настольное приложение EndoAssist с записью обследований и подсветкой обнаруженных областей.",
       "repo": "https://github.com/Kazualov/endoscopy_tool",
-      "cover": {
-        "kind": "flow",
-        "label": "Обработка видео в EndoAssist",
-        "nodes": [
-          "Камера / файл",
-          "YOLOv8",
-          "Аннотации",
-          "Flutter"
-        ]
-      },
+      "preview": [
+        "Камера / файл",
+        "YOLOv8",
+        "Аннотации",
+        "Flutter"
+      ],
       "overview": "Командное приложение объединяет запись и просмотр эндоскопического видео, распознавание голосовой команды для снимка и подсветку найденных моделью областей.",
       "result": "Доступен MVP с управлением обследованиями и скриншотами, обработкой видео через YOLOv8 и голосовой командой на Vosk.",
       "contribution": [
-        "Добавил API обследований и скриншотов и организовал хранение материалов отдельными папками.",
-        "Интегрировал обработку потока с камеры или из файла моделью для детекции в реальном времени."
+        "Интегрировал YOLOv8 в обработку видео с камеры и из файлов для детекции в реальном времени.",
+        "Как backend-разработчик и Project Owner добавил API обследований и снимков и организовал хранение материалов отдельно для каждого обследования."
       ],
       "stack": [
         "YOLOv8",
@@ -1185,21 +1157,23 @@ h1, h2, h3, p, figure { margin: 0; }
         [
           "Демо и документация команды",
           "https://github.com/Kazualov/endoscopy_tool/blob/main/README.md"
-        ],
-        [
-          "Мои pull requests",
-          "https://github.com/Kazualov/endoscopy_tool/pulls?q=is%3Apr+author%3Akite121"
         ]
       ]
     },
     {
       "id": "qmix",
       "section": "rl",
-      "title": "QMIX on Simple Spread",
+      "title": "Координация агентов для покрытия целей",
       "type": "Командный учебный проект",
       "summary": "Обучение двух кооперативных агентов покрывать цели с общей наградой.",
       "repo": "https://github.com/kite121/qmix-simple-spread",
-      "cover": {
+      "preview": [
+        "Среда Simple Spread",
+        "Локальные Q-оценки",
+        "QMIX Mixer",
+        "Обновление по TD-loss"
+      ],
+      "media": {
         "kind": "image",
         "label": "Simple Spread · QMIX и случайная политика",
         "asset": "qmix-still",
@@ -1211,7 +1185,7 @@ h1, h2, h3, p, figure { margin: 0; }
       "overview": "Два агента должны занять две цели. QMIX использует общую награду и глобальное состояние при обучении, после чего каждый агент выбирает действие по своим наблюдениям.",
       "result": "Обучено пять моделей с разными seed. На 100 новых стартах основная модель получила средний return −17.17 против −41.00 у случайной политики.",
       "contribution": [
-        "В командном проекте работал с реализацией QMIX и анализом обучения. Разбирал расчёт TD-loss и численный пример обновления."
+        "Разбирал, как локальные оценки действий агентов объединяются в QMIX Mixer, и проверял расчёт TD-loss на численном примере обновления."
       ],
       "stack": [
         "QMIX",
@@ -1259,11 +1233,17 @@ h1, h2, h3, p, figure { margin: 0; }
     {
       "id": "robotaxi",
       "section": "rl",
-      "title": "JAX Robotaxi RL",
+      "title": "Управление роботакси в симуляторе",
       "type": "Учебный проект",
       "summary": "Симулятор роботакси и одна политика управления для трёх карт.",
       "repo": "https://github.com/kite121/jax-robotaxi-rl",
-      "cover": {
+      "preview": [
+        "Маршрут и сенсоры",
+        "Обучение на примерах",
+        "PPO в JAX",
+        "Руль и ускорение"
+      ],
+      "media": {
         "kind": "image",
         "label": "JAX Robotaxi · сравнение warmup и PPO",
         "asset": "robotaxi",
@@ -1275,8 +1255,8 @@ h1, h2, h3, p, figure { margin: 0; }
       "overview": "Автомобиль следует маршруту в симуляторе. Планировщик задаёт направление, а модель выбирает ускорение и поворот руля.",
       "result": "Репозиторий содержит среду, общую политику для трёх карт, чекпойнты до и после PPO, два отчёта, код оценки и видеосравнение.",
       "contribution": [
-        "Разрабатывал среду симуляции и схему обучения с демонстрациями и последующим PPO.",
-        "Дорабатывал сигналы награды и наблюдения для лучшего поведения агента."
+        "Подготовил среду на JAX и обучение одной политики для трёх карт. Использовал демонстрации для начального обучения, затем дообучал политику с PPO.",
+        "Доработал наблюдения и награду, чтобы учитывать прогресс по маршруту и простои. Сравнил поведение до и после PPO."
       ],
       "stack": [
         "JAX",
@@ -1324,25 +1304,21 @@ h1, h2, h3, p, figure { margin: 0; }
     {
       "id": "qr-attendance",
       "section": "no-ml",
-      "title": "MAX QR Attendance",
+      "title": "Учёт посещаемости по QR-коду",
       "type": "Командный продуктовый MVP",
       "summary": "Динамические QR-коды для учёта посещаемости в MAX Mini App.",
       "repo": "https://github.com/kite121/MAX_QR_Attendance",
-      "cover": {
-        "kind": "flow",
-        "label": "Сценарий отметки посещаемости",
-        "nodes": [
-          "Преподаватель",
-          "Временный QR",
-          "Студент в MAX",
-          "Список и CSV"
-        ]
-      },
+      "preview": [
+        "Сессия занятия",
+        "Временный QR",
+        "Отметка в MAX",
+        "Список и CSV"
+      ],
       "demo": "https://app.qr-otmetka.ru",
       "overview": "Преподаватель запускает сессию и показывает короткоживущий QR-код. Студент открывает его в MAX, отмечается и появляется в списке группы.",
       "result": "В MVP есть роли, сверка состава группы, история посещаемости, защита от повторной отметки и выгрузка CSV. В README зафиксирован адрес развёртывания.",
       "contribution": [
-        "Координировал продукт, сроки и приёмку. Готовил документацию и демонстрацию и отвечал за сдачу проекта."
+        "Координировал продуктовую часть и сроки. Отвечал за приёмку MVP, документацию, демонстрацию и сдачу проекта."
       ],
       "stack": [
         "React",
@@ -1397,24 +1373,21 @@ h1, h2, h3, p, figure { margin: 0; }
     {
       "id": "shopping-agents",
       "section": "agents",
-      "title": "Multi-Agent Shopping Assistant",
+      "title": "Подбор и сравнение товаров",
       "type": "Учебный мини-проект",
       "summary": "Поиск и сравнение товаров, память предпочтений и действия с корзиной.",
       "repo": "https://github.com/kite121/multi-agent-shopping-assistant",
-      "cover": {
-        "kind": "flow",
-        "label": "От запроса до выбора товара",
-        "nodes": [
-          "Запрос",
-          "Поиск товаров",
-          "Плюсы и минусы",
-          "Ранжирование"
-        ]
-      },
+      "preview": [
+        "Запрос",
+        "Поиск товаров",
+        "Сравнение",
+        "Ранжирование"
+      ],
       "overview": "Ноутбук показывает развитие ассистента от вызова функций каталога до координации агентов с разными ролями.",
       "result": "Есть три реализации в одном ноутбуке, сохранение предпочтений в JSON, трассировка вызовов и открытые проверки сценариев.",
       "contribution": [
-        "Реализовал итеративный tool calling, короткую и долгую память и сценарий координации агентов поиска, сравнения и ранжирования."
+        "Реализовал вызовы инструментов каталога и корзины, историю диалога и сохранение предпочтений в JSON.",
+        "Собрал сценарий, в котором координатор распределяет поиск, разбор плюсов и минусов и финальный выбор между агентами."
       ],
       "stack": [
         "LangChain Core",
@@ -1450,24 +1423,21 @@ h1, h2, h3, p, figure { margin: 0; }
     {
       "id": "house-prices",
       "section": "ml",
-      "title": "House Prices",
+      "title": "Прогноз стоимости домов",
       "type": "Kaggle мини-проект",
       "summary": "Табличная регрессия для прогноза стоимости недвижимости.",
       "repo": "https://github.com/kite121/house-prices-ml-pipeline",
-      "cover": {
-        "kind": "flow",
-        "label": "Выбор регрессионной модели",
-        "nodes": [
-          "EDA",
-          "Признаки",
-          "CatBoost / FLAML",
-          "Submission"
-        ]
-      },
+      "preview": [
+        "Табличные данные",
+        "Подготовка признаков",
+        "CatBoost / FLAML",
+        "Прогноз цены"
+      ],
       "overview": "Ноутбук решает задачу прогнозирования цены дома по смешанным числовым и категориальным признакам.",
       "result": "Подготовлен notebook workflow от EDA и кросс-валидации до формирования submission.csv.",
       "contribution": [
-        "Подготовил признаки, настроил преобразование таргета и сравнивал модели регрессии с ручным и автоматизированным подбором."
+        "Собрал единый препроцессинг, объединил редкие категории и применил log1p к целевой переменной.",
+        "Сравнил baseline на CatBoost с конфигурациями FLAML и подготовил итоговый файл для Kaggle."
       ],
       "stack": [
         "CatBoost",
@@ -1503,24 +1473,21 @@ h1, h2, h3, p, figure { margin: 0; }
     {
       "id": "spaceship-titanic",
       "section": "ml",
-      "title": "Spaceship Titanic",
+      "title": "Предсказание перемещения пассажиров",
       "type": "Kaggle мини-проект",
-      "summary": "Бинарная классификация с ручными признаками и обработкой пропусков.",
+      "summary": "Бинарная классификация в соревновании Spaceship Titanic на Kaggle.",
       "repo": "https://github.com/kite121/kaggle-spaceship-titanic-pipeline",
-      "cover": {
-        "kind": "flow",
-        "label": "Категории и пропуски",
-        "nodes": [
-          "Данные",
-          "Ручные признаки",
-          "CatBoost",
-          "Submission"
-        ]
-      },
+      "preview": [
+        "Данные о пассажирах",
+        "Признаки и пропуски",
+        "CatBoost",
+        "Класс Transported"
+      ],
       "overview": "На основе табличных характеристик пассажиров требуется предсказать бинарную переменную Transported.",
       "result": "Есть воспроизводимый ноутбук с анализом данных, кастомной обработкой пропусков, обучением и итоговым файлом для Kaggle.",
       "contribution": [
-        "Извлёк признаки из PassengerId и Cabin. Для части категорий использовал вероятностное заполнение и обучил CatBoostClassifier."
+        "Извлёк признаки из PassengerId и Cabin и реализовал вероятностное заполнение части категориальных пропусков.",
+        "Обучил CatBoostClassifier с категориальными признаками и сформировал сабмит."
       ],
       "stack": [
         "CatBoost",
@@ -1555,11 +1522,17 @@ h1, h2, h3, p, figure { margin: 0; }
     {
       "id": "obesity-levels",
       "section": "ml",
-      "title": "Obesity Levels EDA & Modeling",
+      "title": "Классификация уровня ожирения",
       "type": "Учебное исследование",
       "summary": "Сравнение классических моделей и проверка гипотез о признаках.",
       "repo": "https://github.com/kite121/obesity-levels-eda-and-modeling",
-      "cover": {
+      "preview": [
+        "Данные и гипотезы",
+        "Препроцессинг",
+        "Кросс-валидация",
+        "Класс и метрики"
+      ],
+      "media": {
         "kind": "chart",
         "label": "Accuracy · сравнение моделей",
         "unit": "%",
@@ -1577,7 +1550,8 @@ h1, h2, h3, p, figure { margin: 0; }
       "overview": "Исследование многоклассовой классификации на образовательном датасете с числовыми и категориальными признаками.",
       "result": "По README, дерево решений достигло accuracy 0.94, а baseline логистической регрессии — 0.87. Проверялись отбор признаков, влияние веса и глубина дерева.",
       "contribution": [
-        "Провёл EDA, собрал preprocessing pipeline, сравнил модели и проверил гипотезы через RFECV и подбор гиперпараметров."
+        "Собрал препроцессинг и сравнил логистическую регрессию и дерево решений.",
+        "Проверил влияние веса и глубины дерева, провёл отбор признаков через RFECV и подбирал гиперпараметры на кросс-валидации."
       ],
       "stack": [
         "scikit-learn",
@@ -1631,6 +1605,7 @@ h1, h2, h3, p, figure { margin: 0; }
   const article = document.getElementById('main-content');
   const sectionById = new Map(sections.map(section => [section.id, section]));
   const projectById = new Map(projects.map(project => [project.id, project]));
+  const featuredProject = projectById.get('visual-retrieval');
   const recsysOrder = ['cold-start', 'book-recommendation', 'avito-services', 'avito-retriever'];
   let renderedPage = '';
 
@@ -1650,36 +1625,15 @@ h1, h2, h3, p, figure { margin: 0; }
     return '#project/' + id + (anchor ? '/' + anchor : '');
   }
 
-  function cover(project, detail = false) {
-    const { cover: media, section } = project;
-    const palette = ' palette-' + section;
-    if (media.kind === 'image') {
-      return '<div class="cover image-cover ' + media.asset + palette + '"><img src="' + assets[media.asset]
-        + '" alt="' + escapeText(media.alt) + '"' + (detail ? '' : ' loading="lazy"')
-        + ' decoding="async"></div>';
-    }
-
-    let visualization;
-    if (media.kind === 'chart') {
-      const upper = media.unit === '%' ? 100 : 1;
-      const bars = media.rows.map(([label, value]) => (
-        '<div class="bar-row"><span class="bar-key">' + escapeText(label)
-        + '</span><span class="bar-track" aria-hidden="true"><span style="width:'
-        + Math.min(value / upper * 100, 100) + '%"></span></span><span class="bar-val">'
-        + escapeText(value + media.unit) + '</span></div>'
-      )).join('');
-      visualization = '<div class="bars">' + bars + '</div>';
-    } else {
-      const nodes = media.nodes.map(node => '<span class="flow-node">' + escapeText(node) + '</span>').join('');
-      visualization = '<div class="flow">' + nodes + '</div>';
-    }
-    return '<div class="cover diagram-cover' + palette + '"><p class="cover-label">'
-      + escapeText(media.label) + '</p>' + visualization + '</div>';
+  function preview(project) {
+    const nodes = project.preview.map(node => '<li class="flow-node">' + escapeText(node) + '</li>').join('');
+    return '<div class="cover diagram-cover palette-' + project.section + '"><span class="cover-label">Архитектура</span>'
+      + '<ol class="flow" aria-label="Этапы работы">' + nodes + '</ol></div>';
   }
 
   function card(project) {
     const section = sectionById.get(project.section);
-    return '<a class="card" href="' + caseLink(project.id) + '">' + cover(project)
+    return '<a class="card" href="' + caseLink(project.id) + '">' + preview(project)
       + '<div class="card-body"><div class="category">' + escapeText(section.name)
       + '</div><h3>' + escapeText(project.title) + '</h3><p>' + escapeText(project.summary)
       + '</p><div class="card-link"><span>' + escapeText(project.type)
@@ -1715,10 +1669,9 @@ h1, h2, h3, p, figure { margin: 0; }
       '<div class="eyebrow">ML Engineer</div><h1>Данил Елгин</h1>',
       '<p>Разрабатываю агентные системы и поисковые пайплайны. Работаю с эмбеддингами, сравниваю модели и измеряю качество на данных.</p>',
       '<a class="primary" href="#projects">Смотреть проекты <span aria-hidden="true">↓</span></a>',
-      '</div><a class="hero-feature" href="#project/visual-retrieval">',
-      '<div class="window-bar"><span>Демо поиска по изображениям</span><span class="channel">CV</span></div>',
-      '<img src="' + assets['visual-ui'] + '" alt="Результаты поиска похожих изображений в Streamlit">',
-      '<div class="feature-caption"><span>Visual Retrieval System</span><span class="arrow" aria-hidden="true">→</span></div>',
+      '</div><a class="hero-feature" href="' + caseLink(featuredProject.id) + '">',
+      preview(featuredProject),
+      '<div class="feature-caption"><span>' + escapeText(featuredProject.title) + '</span><span class="arrow" aria-hidden="true">→</span></div>',
       '</a></div></section>',
       '<section class="wrap catalog" id="catalog" aria-labelledby="catalog-title">',
       '<div class="catalog-heading"><h2 id="catalog-title" tabindex="-1">' + escapeText(heading) + '</h2><p class="count">' + projectCount(visible.length) + '</p></div>',
@@ -1727,20 +1680,33 @@ h1, h2, h3, p, figure { margin: 0; }
     ].join('');
   }
 
-  function mediaPanel(project) {
-    let extra = '';
-    if (project.video || project.demo || project.cover.source) {
-      const links = [];
-      if (project.video) links.push('<button type="button" class="play-video" aria-expanded="false">▶ Смотреть видео</button>');
-      if (project.videoSource) links.push(external(project.videoSource, 'Видео на GitHub'));
-      if (project.cover.source && project.cover.source !== project.videoSource) {
-        links.push(external(project.cover.source, 'Источник изображения'));
-      }
-      if (project.demo) links.push(external(project.demo, 'Открыть демо'));
-      extra = '<div class="media-actions">' + links.join('') + '</div>';
+  function mediaContent(media, section) {
+    if (!media) return '';
+    if (media.kind === 'image') {
+      return '<div class="image-cover"><img src="' + assets[media.asset] + '" alt="'
+        + escapeText(media.alt) + '" loading="lazy" decoding="async"></div>';
     }
-    return '<figure class="case-hero" aria-label="' + escapeText(project.cover.label) + '">'
-      + cover(project, true) + extra + '</figure>';
+    const upper = media.unit === '%' ? 100 : 1;
+    const bars = media.rows.map(([label, value]) => (
+      '<div class="bar-row"><span class="bar-key">' + escapeText(label)
+      + '</span><span class="bar-track" aria-hidden="true"><span style="width:'
+      + Math.min(value / upper * 100, 100) + '%"></span></span><span class="bar-val">'
+      + escapeText(value + media.unit) + '</span></div>'
+    )).join('');
+    return '<div class="bars palette-' + section + '">' + bars + '</div>';
+  }
+
+  function mediaPanel(project) {
+    const { media, video, videoSource, demo } = project;
+    if (!media && !video && !demo) return '';
+    const links = [];
+    if (video) links.push('<button type="button" class="play-video" aria-expanded="false">▶ Смотреть видео</button>');
+    if (videoSource) links.push(external(videoSource, 'Видео на GitHub'));
+    if (media?.source && media.source !== videoSource) links.push(external(media.source, 'Источник изображения'));
+    if (demo) links.push(external(demo, 'Открыть демо'));
+    const caption = media ? '<figcaption>' + escapeText(media.label) + '</figcaption>' : '';
+    const actions = links.length ? '<div class="media-actions">' + links.join('') + '</div>' : '';
+    return '<figure class="case-media">' + caption + mediaContent(media, project.section) + actions + '</figure>';
   }
 
   function referenceLinks(project) {
@@ -1756,7 +1722,8 @@ h1, h2, h3, p, figure { margin: 0; }
       + escapeText(project.result) + '</p></div><div class="fact"><h3>Мой вклад</h3><ul>'
       + project.contribution.map(item => '<li>' + escapeText(item) + '</li>').join('')
       + '</ul></div></div><div class="stack" aria-label="Технологии">'
-      + project.stack.map(item => '<span>' + escapeText(item) + '</span>').join('') + '</div>';
+      + project.stack.map(item => '<span>' + escapeText(item) + '</span>').join('') + '</div>'
+      + mediaPanel(project);
     const architecture = '<h2 id="architecture-title" tabindex="-1">Архитектура</h2><ol class="architecture">'
       + project.architecture.map(([name, text]) => '<li><h3>' + escapeText(name)
         + '</h3><p>' + escapeText(text) + '</p></li>').join('') + '</ol>';
@@ -1771,9 +1738,9 @@ h1, h2, h3, p, figure { margin: 0; }
       '<article class="wrap case">',
       '<nav class="breadcrumb" aria-label="Расположение"><a href="#projects">Все проекты</a><span class="divider" aria-hidden="true">/</span>',
       '<a href="#section/' + section.id + '">' + escapeText(section.name) + '</a></nav>',
-      '<header class="case-header"><div class="category">' + escapeText(project.type) + '</div><h1 tabindex="-1">' + escapeText(project.title) + '</h1>',
+      '<header class="case-header"><h1 tabindex="-1">' + escapeText(project.title) + '</h1>',
       '<p class="summary">' + escapeText(project.summary) + '</p></header>',
-      mediaPanel(project),
+      '<div class="case-hero">' + preview(project) + '</div>',
       '<div class="case-body"><nav class="case-nav" aria-label="На странице">',
       '<a href="' + caseLink(project.id, 'overview') + '">Overview</a>',
       '<a href="' + caseLink(project.id, 'architecture') + '">Архитектура</a>',
@@ -1791,7 +1758,7 @@ h1, h2, h3, p, figure { margin: 0; }
     const control = article.querySelector('.play-video');
     if (!control) return;
     control.addEventListener('click', () => {
-      const figure = article.querySelector('.case-hero');
+      const figure = control.closest('.case-media');
       const existing = figure.querySelector('video');
       if (existing) {
         existing.pause();
