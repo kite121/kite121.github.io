@@ -1355,6 +1355,439 @@ h1, h2, h3, p, figure { margin: 0; }
       ]
     },
     {
+      "id": "kaggle-text-to-image-retrieval",
+      "section": "cv",
+      "title": "Поиск изображений по тексту",
+      "type": "Kaggle · PMLDL",
+      "repo": "https://github.com/kite121/kaggle-competitions/tree/main/text-to-image-retrieval",
+      "repoLabel": "Открыть папку проекта",
+      "summary": "Ранжирование фотографий по текстовым описаниям с SigLIP 2 и LoRA.",
+      "preview": [
+        "Фото и подписи",
+        "SigLIP 2 + LoRA",
+        "Сходство и группы",
+        "Top‑7"
+      ],
+      "overview": "По каждому описанию нужно вернуть семь изображений из тестовой галереи. Фотографии и подписи кодируются в общем пространстве, а выдача учитывает структуру групп подписей.",
+      "result": "На локальной валидации базовое ранжирование по одной подписи дало MRR@7 0,9201. При групповом назначении MRR@7 и Recall@1 достигли 1,0000 и у базовой модели, и у выбранной LoRA-конфигурации.",
+      "contribution": [
+        "Разделил выборку по фотографиям, дообучил оба энкодера через LoRA и сравнил обычное ранжирование, усреднение по группе подписей и взаимно однозначное назначение."
+      ],
+      "stack": [
+        "SigLIP 2",
+        "LoRA",
+        "PyTorch",
+        "Transformers",
+        "PEFT",
+        "SciPy"
+      ],
+      "architecture": [
+        [
+          "Данные",
+          "Обучение на 9 000 фотографиях. Валидация на 1 000 фотографиях, разбитых на галереи. Все подписи одной фотографии остаются в одном сплите."
+        ],
+        [
+          "Энкодеры",
+          "LoRA-адаптеры ранга 8 дообучаются в последних четырёх блоках текстового и визуального энкодеров."
+        ],
+        [
+          "Ранжирование",
+          "Оценки сходства объединяются по группам подписей. Линейное назначение может сопоставить каждой группе одну фотографию."
+        ],
+        [
+          "Проверка",
+          "MRR@7 и Recall@1 считаются по подписям на локальных галереях. Затем выбранная конфигурация строит тестовую выдачу."
+        ]
+      ],
+      "files": [
+        [
+          "text_to_image_retrieval_siglip2_lora.ipynb",
+          "Исходный ноутбук с решением и генерацией сабмита"
+        ],
+        [
+          "README.md",
+          "Условия, методика, метрики и инструкции по запуску"
+        ]
+      ],
+      "sources": [
+        [
+          "Открыть ноутбук",
+          "https://github.com/kite121/kaggle-competitions/blob/main/text-to-image-retrieval/text_to_image_retrieval_siglip2_lora.ipynb"
+        ]
+      ]
+    },
+    {
+      "id": "kaggle-product-review-classification",
+      "section": "nlp",
+      "title": "Классификация отзывов о товарах",
+      "type": "Kaggle · PMLDL",
+      "repo": "https://github.com/kite121/kaggle-competitions/tree/main/product-review-classification",
+      "repoLabel": "Открыть папку проекта",
+      "summary": "Ансамбль DeBERTa и линейного SVM определяет категорию товара по отзыву.",
+      "preview": [
+        "Отзывы Amazon",
+        "TF-IDF / DeBERTa",
+        "Ансамбль",
+        "6 категорий"
+      ],
+      "overview": "Из заголовка, текста, оценки и полезности отзыва нужно предсказать одну из шести категорий товаров Amazon. Отзывы с одинаковым нормализованным текстом держатся в одной части выборки.",
+      "result": "DeBERTa-v3-small получила balanced accuracy 95,36% на фиксированной валидации. Ансамбль DeBERTa и линейного SVM показал 95,96% на той же выборке.",
+      "contribution": [
+        "Подготовил разбиение с учётом дублей и сравнил пять вариантов обработки текста. Настроил TF-IDF, EmbeddingBag и DeBERTa, затем подобрал ансамбль по balanced accuracy."
+      ],
+      "stack": [
+        "DeBERTa-v3-small",
+        "TF-IDF",
+        "Linear SVM",
+        "EmbeddingBag",
+        "PyTorch",
+        "scikit-learn"
+      ],
+      "architecture": [
+        [
+          "Разбиение",
+          "31 990 отзывов для обучения и 8 010 для внешней валидации с группировкой по нормализованному тексту."
+        ],
+        [
+          "Базовые модели",
+          "TF-IDF с логистической регрессией и линейным SVM, а также нейросетевой EmbeddingBag."
+        ],
+        [
+          "Трансформер",
+          "DeBERTa-v3-small обрабатывает исходный текст вместе с числовыми признаками."
+        ],
+        [
+          "Ансамбль",
+          "Вероятности лучших кандидатов усредняются. Выбранные модели затем переобучаются на всех метках."
+        ]
+      ],
+      "files": [
+        [
+          "product_review_classification_deberta_svm.ipynb",
+          "Исходный ноутбук с решением и генерацией сабмита"
+        ],
+        [
+          "README.md",
+          "Условия, методика, метрики и инструкции по запуску"
+        ]
+      ],
+      "sources": [
+        [
+          "Открыть ноутбук",
+          "https://github.com/kite121/kaggle-competitions/blob/main/product-review-classification/product_review_classification_deberta_svm.ipynb"
+        ]
+      ]
+    },
+    {
+      "id": "kaggle-price-time-series-forecasting",
+      "section": "ml",
+      "title": "Прогноз цены по временному ряду",
+      "type": "Kaggle · PMLDL",
+      "repo": "https://github.com/kite121/kaggle-competitions/tree/main/price-time-series-forecasting",
+      "repoLabel": "Открыть папку проекта",
+      "summary": "Долгосрочный прогноз цены с CatBoost и проверкой на исторических окнах.",
+      "preview": [
+        "История цен",
+        "Окна + tsfresh",
+        "EMA + CatBoost",
+        "Прогноз по датам"
+      ],
+      "overview": "По одному ряду наблюдений нужно предсказать цену для каждой тестовой даты. Историческая проверка повторяет прогноз с разных дат на несколько горизонтов.",
+      "result": "На горизонте 479 торговых дней средний MSE выбранной конфигурации CatBoost составил 116,19. У случайного блуждания с EMA MSE был 111,97, у прогноза по последней цене — 307,54.",
+      "contribution": [
+        "Собрал признаки на исторических окнах с tsfresh, реализовал поправку CatBoost к базовому прогнозу и сравнил модели на горизонтах 126, 252 и 479 торговых дней."
+      ],
+      "stack": [
+        "CatBoost",
+        "tsfresh",
+        "pandas",
+        "NumPy",
+        "Matplotlib"
+      ],
+      "architecture": [
+        [
+          "Окна",
+          "Признаки рассчитываются по 63 уже наблюдённым логарифмическим доходностям."
+        ],
+        [
+          "Базовые прогнозы",
+          "Сравниваются последняя цена и модель случайного блуждания с уровнем, сглаженным EMA."
+        ],
+        [
+          "CatBoost",
+          "Модель оценивает относительную поправку к базовому прогнозу. На дату отсечения используются только уже известные целевые значения."
+        ],
+        [
+          "Бэктестинг",
+          "На горизонтах 126, 252 и 479 дней сравнивается средний MSE нескольких исторических запусков."
+        ]
+      ],
+      "files": [
+        [
+          "price_time_series_forecasting_catboost.ipynb",
+          "Исходный ноутбук с решением и генерацией сабмита"
+        ],
+        [
+          "README.md",
+          "Условия, методика, метрики и инструкции по запуску"
+        ]
+      ],
+      "sources": [
+        [
+          "Открыть ноутбук",
+          "https://github.com/kite121/kaggle-competitions/blob/main/price-time-series-forecasting/price_time_series_forecasting_catboost.ipynb"
+        ]
+      ]
+    },
+    {
+      "id": "kaggle-smoking-status-prediction",
+      "section": "ml",
+      "title": "Классификация статуса курения",
+      "type": "Kaggle · PMLDL",
+      "repo": "https://github.com/kite121/kaggle-competitions/tree/main/smoking-status-prediction",
+      "repoLabel": "Открыть папку проекта",
+      "summary": "Сравнение трёх семейств бустинга и рангового ансамбля на табличных данных.",
+      "preview": [
+        "Табличные данные",
+        "Отбор признаков",
+        "Бустинг + ClearML",
+        "Ранговый ансамбль"
+      ],
+      "overview": "Учебная бинарная классификация метки smoking по табличным признакам соревнования. Эксперименты сравнивают гиперпараметры, подмножества признаков и способы объединения прогнозов.",
+      "result": "В сохранённом прогоне средний ROC-AUC на метафолдах ансамбля составил 0,894048. Ноутбук сформировал 3 000 прогнозов.",
+      "contribution": [
+        "Сравнил LightGBM, XGBoost и CatBoost, настроил отбор признаков и логирование экспериментов в ClearML. Подобрал веса рангового ансамбля на OOF-прогнозах."
+      ],
+      "stack": [
+        "LightGBM",
+        "XGBoost",
+        "CatBoost",
+        "ClearML",
+        "scikit-learn"
+      ],
+      "architecture": [
+        [
+          "Признаки",
+          "Используются исходные числовые признаки и вариант с дополнительными взаимодействиями."
+        ],
+        [
+          "Подбор",
+          "Конфигурации бустинга сравниваются на валидации, параметры и метрики логируются в ClearML."
+        ],
+        [
+          "OOF-оценка",
+          "Стратифицированные фолды дают прогнозы на строках, которые модель этого фолда не видела при обучении."
+        ],
+        [
+          "Ансамбль",
+          "Веса подбираются на метафолдах, затем применяется нормированное ранговое смешивание."
+        ]
+      ],
+      "files": [
+        [
+          "smoking_status_hpo_rank_ensemble.ipynb",
+          "Исходный ноутбук с решением и генерацией сабмита"
+        ],
+        [
+          "README.md",
+          "Условия, методика, метрики и инструкции по запуску"
+        ]
+      ],
+      "sources": [
+        [
+          "Открыть ноутбук",
+          "https://github.com/kite121/kaggle-competitions/blob/main/smoking-status-prediction/smoking_status_hpo_rank_ensemble.ipynb"
+        ]
+      ]
+    },
+    {
+      "id": "kaggle-part-of-speech-tagging",
+      "section": "nlp",
+      "title": "Определение частей речи",
+      "type": "Kaggle · PMLDL",
+      "repo": "https://github.com/kite121/kaggle-competitions/tree/main/part-of-speech-tagging",
+      "repoLabel": "Открыть папку проекта",
+      "summary": "Контекстная разметка токенов на основе fastText и двух уровней BiLSTM.",
+      "preview": [
+        "Токены",
+        "fastText + символы",
+        "BiLSTM",
+        "Теги POS"
+      ],
+      "overview": "Модель предсказывает тег части речи для каждого токена с учётом соседних слов и символьного состава. Пустые токены сохраняются для соответствия выходных строк входным.",
+      "result": "Лучшая сохранённая эпоха дала token accuracy 98,26% на валидации. После обучения на всех метках ноутбук сформировал 303 025 тестовых тегов.",
+      "contribution": [
+        "Собрал модель с fastText и символьной BiLSTM, добавил контекстный слой по словам и настроил валидацию и экспорт предсказаний."
+      ],
+      "stack": [
+        "fastText",
+        "BiLSTM",
+        "PyTorch",
+        "pandas"
+      ],
+      "architecture": [
+        [
+          "Вход",
+          "Токены объединяются в последовательности и сохраняют связь с исходными строками."
+        ],
+        [
+          "Представление",
+          "Эмбеддинги fastText размерности 300 объединяются с представлением из символьной BiLSTM."
+        ],
+        [
+          "Контекст",
+          "BiLSTM по словам использует соседние токены, классификатор выдаёт тег для каждой позиции."
+        ],
+        [
+          "Оценка",
+          "По token accuracy выбирается число эпох для финального обучения."
+        ]
+      ],
+      "files": [
+        [
+          "pos_tagging_fasttext_bilstm.ipynb",
+          "Исходный ноутбук с решением и генерацией сабмита"
+        ],
+        [
+          "README.md",
+          "Условия, методика, метрики и инструкции по запуску"
+        ]
+      ],
+      "sources": [
+        [
+          "Открыть ноутбук",
+          "https://github.com/kite121/kaggle-competitions/blob/main/part-of-speech-tagging/pos_tagging_fasttext_bilstm.ipynb"
+        ]
+      ]
+    },
+    {
+      "id": "kaggle-food-101-image-classification",
+      "section": "cv",
+      "title": "Распознавание блюд по фото",
+      "type": "Kaggle · PMLDL",
+      "repo": "https://github.com/kite121/kaggle-competitions/tree/main/food-101-image-classification",
+      "repoLabel": "Открыть папку проекта",
+      "summary": "Дообучение ViT-B/16 с LoRA на подмножестве Food-101.",
+      "preview": [
+        "Фото блюд",
+        "Аугментации",
+        "ViT-B/16 + LoRA",
+        "Категория"
+      ],
+      "overview": "По фотографии блюда нужно предсказать его категорию. Параметры предобученного ViT адаптируются через LoRA, а классификационная голова обучается отдельно.",
+      "result": "За сохранённые десять эпох train loss снизился с 2,7182 до 0,9623. Этот прогон использовал всю обучающую выборку и сформировал 5 050 тестовых предсказаний.",
+      "contribution": [
+        "Настроил LoRA для ViT-B/16, подготовил аугментации, раздельные скорости обучения для адаптеров и классификатора и экспорт предсказаний."
+      ],
+      "stack": [
+        "ViT-B/16",
+        "LoRA",
+        "PyTorch",
+        "torchvision",
+        "Transformers",
+        "PEFT"
+      ],
+      "architecture": [
+        [
+          "Изображения",
+          "Подмножество Food-101 подготавливается к входному размеру и нормализации ViT."
+        ],
+        [
+          "Дообучение",
+          "Адаптеры LoRA подключаются к attention-проекциям, классификатор обучается для классов соревнования."
+        ],
+        [
+          "Оценка",
+          "Полный прогон использует все тренировочные изображения. Для отдельной оценки можно задать VAL_FRAC = 0.1."
+        ],
+        [
+          "Выход",
+          "Модель выбирает класс по максимальной вероятности и сохраняет итоговый CSV."
+        ]
+      ],
+      "files": [
+        [
+          "food101_classification_vit_lora.ipynb",
+          "Исходный ноутбук с решением и генерацией сабмита"
+        ],
+        [
+          "README.md",
+          "Условия, методика, метрики и инструкции по запуску"
+        ]
+      ],
+      "sources": [
+        [
+          "Открыть ноутбук",
+          "https://github.com/kite121/kaggle-competitions/blob/main/food-101-image-classification/food101_classification_vit_lora.ipynb"
+        ]
+      ]
+    },
+    {
+      "id": "kaggle-blond-hair-image-classification",
+      "section": "cv",
+      "title": "Классификация цвета волос по фото",
+      "type": "Kaggle · PMLDL",
+      "repo": "https://github.com/kite121/kaggle-competitions/tree/main/blond-hair-image-classification",
+      "repoLabel": "Открыть папку проекта",
+      "summary": "Остаточная CNN предсказывает бинарный признак Blond_Hair на подмножестве CelebA.",
+      "preview": [
+        "Фото CelebA",
+        "Аугментации",
+        "Остаточная CNN",
+        "Бинарная метка"
+      ],
+      "overview": "Учебная задача бинарной классификации изображений. Модель по фотографии определяет наличие признака Blond_Hair, а эксперименты отслеживаются в TensorBoard и ClearML.",
+      "result": "На локальной валидации лучший чекпойнт показал accuracy 94,53%. Тестовые аугментации и порог 0,450 дали 94,91% на той же выборке.",
+      "contribution": [
+        "Реализовал остаточную CNN и цикл обучения с ранней остановкой. Настроил TensorBoard и ClearML, сравнил пороги и применил аугментацию при инференсе."
+      ],
+      "stack": [
+        "PyTorch",
+        "torchvision",
+        "TensorBoard",
+        "ClearML",
+        "scikit-learn"
+      ],
+      "architecture": [
+        [
+          "Данные",
+          "Изображения из набора соревнования делятся на обучающую и валидационную части со стратификацией."
+        ],
+        [
+          "Модель",
+          "Свёрточная сеть с остаточными блоками предсказывает один логит для признака Blond_Hair."
+        ],
+        [
+          "Обучение",
+          "Валидация, ранняя остановка и сохранение лучшего чекпойнта. Метрики отправляются в TensorBoard и ClearML."
+        ],
+        [
+          "Инференс",
+          "Оценки с аугментациями объединяются, затем к ним применяется подобранный порог."
+        ]
+      ],
+      "files": [
+        [
+          "blond_hair_classification_residual_cnn.ipynb",
+          "Исходный ноутбук с решением и генерацией сабмита"
+        ],
+        [
+          "README.md",
+          "Условия, методика, метрики и инструкции по запуску"
+        ]
+      ],
+      "sources": [
+        [
+          "Открыть ноутбук",
+          "https://github.com/kite121/kaggle-competitions/blob/main/blond-hair-image-classification/blond_hair_classification_residual_cnn.ipynb"
+        ],
+        [
+          "Соревнование на Kaggle",
+          "https://www.kaggle.com/competitions/f26-pmldl-week-1-dnn-training-with-tracking-tools"
+        ]
+      ]
+    },
+    {
       "id": "shopping-agents",
       "section": "agents",
       "title": "Подбор и сравнение товаров",
@@ -1690,7 +2123,7 @@ h1, h2, h3, p, figure { margin: 0; }
   }
 
   function referenceLinks(project) {
-    const links = project.repo ? [external(project.repo, 'Открыть репозиторий', 'primary')] : [];
+    const links = project.repo ? [external(project.repo, project.repoLabel || 'Открыть репозиторий', 'primary')] : [];
     for (const [label, url] of project.sources || []) links.push(external(url, label, 'secondary'));
     return links.length ? '<div class="repo-links">' + links.join('') + '</div>' : '';
   }
